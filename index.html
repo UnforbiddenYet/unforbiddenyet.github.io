@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Dmytro Lubenets — Senior Frontend Engineer</title>
+		<meta name="description" content="Senior frontend engineer with 14 years of experience building production web apps at startups. Ex-Streak (YC S11). React, TypeScript, design systems, real-time UI. Paris-based, remote-friendly EU & North America.">
+		<meta property="og:title" content="Dmytro Lubenets — Senior Frontend Engineer">
+		<meta property="og:description" content="14 years building and scaling production web applications. Design systems, real-time UI, browser extensions.">
+		<meta property="og:type" content="website">
+		<meta property="og:image" content="https://unforbiddenyet.github.io/og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+		<style>
+			:root{
+				--cream:#FBF7EB;
+				--celery:#EAEDD5;
+				--celery-soft:#F1F3E2;
+				--sage:#B8C788;
+				--sage-deep:#A2B768;
+				--olive:#7E9347;
+				--olive-deep:#5C6E2E;
+				--ink:#3E3A2D;
+				--ink-soft:#6E6A59;
+				--bark:#4A4538;
+				--bark-soft:#7C7768;
+				--paper:#FDFBF2;
+				--r-xl:32px;
+				--r-lg:24px;
+				--r-md:16px;
+				--r-pill:999px;
+				--font-display:"Fraunces",Georgia,serif;
+				--font-body:"Inter",system-ui,-apple-system,sans-serif;
+				--space:clamp(4rem,9vw,7.5rem);
+			}
+			*{margin:0;padding:0;box-sizing:border-box}
+			.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+			html{scroll-behavior:smooth}
+			@media (prefers-reduced-motion:reduce){
+				html{scroll-behavior:auto}
+				*,*::before,*::after{animation:none!important;transition:none!important}
+			}
+			body{
+				font-family:var(--font-body);
+				background:var(--cream);
+				color:var(--ink);
+				font-size:1.0625rem;
+				line-height:1.65;
+				-webkit-font-smoothing:antialiased;
+				text-rendering:optimizeLegibility;
+			}
+			::selection{background:var(--sage);color:var(--bark)}
+			img,svg{display:block;max-width:100%}
+			a{color:inherit}
+			.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+			h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.12;letter-spacing:-0.01em;text-wrap:balance}
+			.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--cream) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s;}
+			.site-header.scrolled{border-bottom-color:#e3decb}
+			.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+			.logo{font-family:var(--font-display);font-size:1.3rem;font-weight:600;text-decoration:none;letter-spacing:-0.01em}
+			.logo span{color:var(--olive)}
+			.site-nav ul{display:flex;gap:.25rem;list-style:none}
+			.site-nav a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-soft);padding:.55rem 1rem;border-radius:var(--r-pill);transition:background .2s,color .2s;}
+			.site-nav a:hover{background:var(--celery);color:var(--ink)}
+			.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-body);font-size:.95rem;font-weight:600;text-decoration:none;padding:.8rem 1.6rem;border-radius:var(--r-pill);border:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;}
+			.btn:active{transform:scale(.97)}
+			.btn-dark{background:var(--bark);color:var(--paper)}
+			.btn-dark:hover{background:var(--ink)}
+			.btn-light{background:var(--paper);color:var(--bark);box-shadow:inset 0 0 0 1.5px #DCD6C2}
+			.btn-light:hover{background:var(--cream)}
+			.btn-olive{background:var(--olive);color:var(--paper)}
+			.btn-olive:hover{background:var(--olive-deep)}
+			.header-cta{padding:.62rem 1.3rem;font-size:.9rem}
+			.header-right{display:flex;align-items:center;gap:.6rem}
+			.lang-switch{display:flex;gap:2px;background:var(--celery);border-radius:var(--r-pill);padding:3px}
+			.lang-switch button{font-family:var(--font-body);font-size:.78rem;font-weight:600;border:none;background:transparent;color:var(--ink-soft);padding:.35rem .7rem;border-radius:var(--r-pill);cursor:pointer;transition:background .2s,color .2s}
+			.lang-switch button:hover{color:var(--ink)}
+			.lang-switch button.active{background:var(--bark);color:var(--paper)}
+			@media (max-width:760px){.site-nav{display:none}}
+			.hero{padding-top:clamp(2rem,5vw,3.5rem)}
+			.hero-panel{background:var(--sage);border-radius:var(--r-xl);padding:clamp(2.5rem,6vw,5rem) clamp(1.75rem,5vw,4.5rem);position:relative;overflow:hidden;}
+			.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+			.chip{display:inline-flex;align-items:center;gap:.55rem;background:var(--bark);color:var(--paper);font-size:.82rem;font-weight:500;letter-spacing:.02em;padding:.55rem 1.15rem;border-radius:var(--r-pill);}
+			.chip-alt{background:var(--celery-soft);color:var(--olive-deep)}
+			.chip .dot{width:8px;height:8px;border-radius:50%;background:#C9E59A;animation:pulse 2.4s ease-in-out infinite}
+			@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+			.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);color:var(--bark);margin:1.6rem 0 1.4rem;max-width:18ch;}
+			.hero h1 em{font-style:italic;color:var(--olive-deep)}
+			.hero-sub{font-size:clamp(1.05rem,1.6vw,1.2rem);color:#4F542F;max-width:72ch;margin-bottom:2.2rem}
+			.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:3rem}
+			.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;}
+			.stat{background:var(--celery-soft);border-radius:var(--r-lg);padding:1.25rem 1.4rem;}
+			.stat strong{display:block;font-family:var(--font-display);font-size:1.9rem;font-weight:600;color:var(--bark);line-height:1.1}
+			.stat span{font-size:.85rem;color:var(--ink-soft)}
+			.section{padding-top:var(--space)}
+			.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2.4rem;flex-wrap:wrap}
+			.section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--bark)}
+			.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:.8rem;}
+			.section-head p{color:var(--ink-soft);font-size:.95rem;max-width:36ch}
+			.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+			.card{background:var(--celery);border-radius:var(--r-lg);padding:1.9rem 1.8rem;transition:transform .25s ease,background .25s;}
+			.card:hover{transform:translateY(-4px);background:#E4E8CA}
+			.card .icon{width:52px;height:52px;border-radius:var(--r-md);background:var(--sage);color:var(--bark);display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;}
+			.card h3{font-size:1.35rem;margin-bottom:.7rem;color:var(--bark)}
+			.card p{font-size:.95rem;color:var(--ink-soft)}
+			.xp-list{display:flex;flex-direction:column;gap:1rem;list-style:none}
+			.xp{background:var(--paper);border:1.5px solid #E5E0CB;border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.4rem);display:grid;grid-template-columns:200px 1fr;gap:clamp(1.25rem,3vw,2.5rem);}
+			@media (max-width:760px){.xp{grid-template-columns:1fr}}
+			.xp-meta .company{font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:var(--bark);line-height:1.2}
+			.company-tag{font-weight:400;font-size:.85rem;color:var(--olive)}
+			.xp-meta .role{font-size:.92rem;color:var(--olive);font-weight:600;margin-top:.3rem}
+			.xp-meta .period{display:inline-block;font-size:.83rem;color:var(--ink-soft);margin-top:.55rem}
+			.xp-meta .place{font-size:.83rem;color:var(--bark-soft)}
+			.xp-body>p{font-size:.97rem;color:var(--ink-soft);margin-bottom:1.1rem}
+			.pills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
+			.pill{display:inline-flex;align-items:center;gap:.45rem;background:var(--sage-deep);color:var(--paper);font-size:.84rem;font-weight:500;padding:.5rem 1.05rem;border-radius:var(--r-pill);}
+			.pill b{font-weight:600;background:var(--paper);color:var(--olive-deep);font-size:.76rem;padding:.18rem .6rem;border-radius:var(--r-pill);}
+			.pill.quiet{background:var(--celery);color:var(--ink-soft)}
+			.xp-clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-top:.2rem}
+			.client{background:var(--celery-soft);border-radius:var(--r-md);padding:1rem 1.1rem}
+			.client h4{font-family:var(--font-body);font-size:.95rem;font-weight:600;color:var(--bark);margin-bottom:.25rem}
+			.client p{font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+			.xp-earlier{margin-top:1rem;background:var(--celery);border-radius:var(--r-lg);padding:1.4rem 1.9rem}
+			.xp-earlier summary{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--bark);list-style:none;display:flex;align-items:center;justify-content:space-between;}
+			.xp-earlier summary::-webkit-details-marker{display:none}
+			.xp-earlier summary::after{content:"+";font-family:var(--font-display);font-size:1.4rem;color:var(--olive);transition:transform .25s}
+			.xp-earlier[open] summary::after{transform:rotate(45deg)}
+			.xp-earlier ul{list-style:none;margin-top:1.1rem;display:flex;flex-direction:column;gap:.8rem}
+			.xp-earlier li{font-size:.92rem;color:var(--ink-soft)}
+			.xp-earlier li strong{color:var(--bark);font-weight:600}
+			.projects-panel{background:var(--sage);border-radius:var(--r-xl);padding:clamp(2rem,5vw,4rem);margin-top:var(--space);}
+			.projects-panel .section-head h2,.projects-panel .kicker{color:var(--bark)}
+			.projects-panel .kicker{color:var(--olive-deep)}
+			.projects-panel .section-head p{color:#4F542F}
+			.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+			.project{background:var(--celery-soft);border-radius:var(--r-lg);padding:1.9rem 1.8rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .25s ease;}
+			.project:hover{transform:translateY(-4px)}
+			.project-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;min-width:0}
+			.project h3{font-size:1.4rem;color:var(--bark);overflow-wrap:anywhere;hyphens:auto;min-width:0}
+			.project .year{flex:none;align-self:flex-start;font-size:.8rem;font-weight:600;color:var(--olive);white-space:nowrap;background:var(--celery);padding:.3rem .8rem;border-radius:var(--r-pill)}
+			.project p{font-size:.93rem;color:var(--ink-soft);flex-grow:1}
+			.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none}
+			.tags li{font-size:.76rem;font-weight:500;color:var(--olive-deep);background:#DEE4BF;padding:.3rem .7rem;border-radius:var(--r-pill)}
+			.project-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--olive-deep);text-decoration:none;margin-top:.3rem;}
+			.project-link:hover{text-decoration:underline}
+			.project-more{margin-top:1.75rem}
+			.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+			.skill-group{background:var(--celery);border-radius:var(--r-lg);padding:1.5rem 1.6rem}
+			.skill-group h3{font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-bottom:.95rem}
+			.skill-group ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none}
+			.skill-group li{font-size:.85rem;font-weight:500;color:var(--bark);background:var(--paper);padding:.38rem .85rem;border-radius:var(--r-pill)}
+			.contact-panel{background:var(--bark);border-radius:var(--r-xl);padding:clamp(2.75rem,7vw,5.5rem) clamp(1.75rem,5vw,4.5rem);margin-top:var(--space);text-align:center;}
+			.contact-panel .kicker{color:var(--sage)}
+			.contact-panel h2{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--cream);max-width:22ch;margin-inline:auto}
+			.contact-panel h2 em{font-style:italic;color:var(--sage)}
+			.contact-panel p{color:#B9B4A2;max-width:52ch;margin:1.4rem auto 2.4rem;font-size:1.02rem}
+			.contact-actions{display:flex;flex-wrap:wrap;gap:.85rem;justify-content:center}
+			.contact-note{margin-top:2.6rem;font-size:.88rem;color:#9B9685}
+			.contact-note a{color:var(--sage);text-decoration:none;font-weight:600}
+			.contact-note a:hover{text-decoration:underline}
+			.contact-note+.contact-note{margin-top:.55rem}
+			.site-footer{padding:2.8rem 0 2.4rem}
+			.site-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+			.site-footer p{font-size:.85rem;color:var(--bark-soft)}
+			.site-footer ul{display:flex;gap:1.4rem;list-style:none}
+			.site-footer a{font-size:.85rem;font-weight:500;color:var(--ink-soft);text-decoration:none}
+			.site-footer a:hover{color:var(--olive-deep)}
+			.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+			.reveal.visible{opacity:1;transform:none}
+			@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+		</style>
+		<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+	</head>
+	<body>
+
+		<header class="site-header" id="siteHeader">
+			<div class="wrap">
+				<a class="logo" href="#top">Dmytro<span>.</span></a>
+				<nav class="site-nav" aria-label="Primary">
+					<ul>
+						<li><a href="#focus" data-i18n="nav1">Focus</a></li>
+						<li><a href="#experience" data-i18n="nav2">Experience</a></li>
+						<li><a href="#projects" data-i18n="nav3">Projects</a></li>
+						<li><a href="#skills" data-i18n="nav4">Skills</a></li>
+					</ul>
+				</nav>
+				<div class="header-right">
+					<div class="lang-switch" role="group" aria-label="Language">
+						<button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+						<button type="button" data-lang="uk" aria-pressed="false">UA</button>
+					</div>
+					<a class="btn btn-dark header-cta" href="#contact" data-i18n="cta">Get in touch</a>
+				</div>
+			</div>
+		</header>
+
+		<main id="top">
+
+			<section class="hero wrap" aria-labelledby="hero-title">
+				<div class="hero-panel">
+					<div class="chips">
+						<p class="chip"><span class="dot" aria-hidden="true"></span><span data-i18n="chip1">Open to senior frontend roles</span></p>
+						<p class="chip chip-alt" data-i18n="chip2">Open to freelance &amp; consulting gigs</p>
+					</div>
+					<h1 id="hero-title" data-i18n="h1">Software you don't have to <em>check twice</em>.</h1>
+					<p class="hero-sub" data-i18n="sub">I'm Dmytro Lubenets — a senior frontend engineer with 14 years building and scaling production web apps at startups. Three years at Streak (YC S11) shipping CRM features used by tens of thousands of teams. Paris-based, remote-friendly across the EU and North America.</p>
+					<div class="hero-actions">
+						<a class="btn btn-dark" href="mailto:dmytro.builds@icloud.com"><span data-i18n="hire">Hire me</span>
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+						<a class="btn btn-light" href="#projects" data-i18n="work">View work</a>
+					</div>
+					<dl class="hero-stats">
+						<div class="stat"><dt class="sr-only" data-i18n="s1t">Years of experience</dt><dd data-i18n="s1"><strong>14 yrs</strong><span>building for the web</span></dd></div>
+						<div class="stat"><dt class="sr-only" data-i18n="s2t">Product updates gain</dt><dd data-i18n="s2"><strong>2–5×</strong><span>product feature updates speed via design system</span></dd></div>
+						<div class="stat"><dt class="sr-only" data-i18n="s3t">Activation lift</dt><dd data-i18n="s3"><strong>+10%</strong><span>user activation with improved onboarding flow</span></dd></div>
+					</dl>
+				</div>
+			</section>
+
+			<section class="section wrap reveal" id="focus" aria-labelledby="focus-title">
+				<div class="section-head">
+					<div>
+						<p class="kicker" data-i18n="fk">What I do best</p>
+						<h2 id="focus-title" data-i18n="fh">Platform-grade frontend</h2>
+					</div>
+					<p data-i18n="fp">The three things teams usually bring me in for.</p>
+				</div>
+				<div class="cards-3">
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+						</div>
+						<h3 data-i18n="c1h">Design systems &amp; DX</h3>
+						<p data-i18n="c1p">Component libraries, Storybook/Chromatic pipelines, and tooling that multiply a team's output. At Streak this meant a 2–5× increase in product engineering throughput.</p>
+					</article>
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h6l-1 7 9-11h-6l1-7z"/></svg>
+						</div>
+						<h3 data-i18n="c2h">Real-time &amp; collaborative UI</h3>
+						<p data-i18n="c2p">Video consultations at Maple, live trading dashboards at Coinsquare, live spreadsheets, automation and integrations editor at Streak.</p>
+					</article>
+					<article class="card">
+						<div class="icon" aria-hidden="true">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+						</div>
+						<h3 data-i18n="c3h">Browser extensions &amp; platform</h3>
+						<p data-i18n="c3p">Deep platform work: InboxSDK, service workers, content scripts, WebAssembly, performance. I reverse-engineered Gmail's production client to enable native third-party UI.</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="section wrap reveal" id="experience" aria-labelledby="xp-title">
+				<div class="section-head">
+					<div>
+						<p class="kicker" data-i18n="xk">Track record</p>
+						<h2 id="xp-title" data-i18n="xh">Experience</h2>
+					</div>
+					<p data-i18n="xp">14 years across startups, scale-ups, and consultancies in North America and Europe.</p>
+				</div>
+				<ul class="xp-list">
+					<li>
+						<article class="xp">
+							<div class="xp-meta">
+								<p class="company">Streak <span class="company-tag">(YC S11)</span></p>
+								<p class="role">Senior Software Engineer</p>
+								<p class="period"><time datetime="2022-08">Aug 2022</time>
+								– <time datetime="2025-07">Jul 2025</time></p>
+								<p class="place" data-i18n="strPlace">Toronto, Canada · Remote</p>
+							</div>
+							<div class="xp-body">
+								<p data-i18n="strP">Owned frontend architecture across greenfield products and core CRM systems at a Gmail-native CRM built as a browser extension — end-to-end feature ownership with broad autonomy. Awarded in performance reviews for product launches driving company growth.</p>
+								<ul class="pills">
+									<li class="pill" data-i18n="strL1">Design system &amp; visual testing <b>2–5× throughput</b></li>
+									<li class="pill" data-i18n="strL2">Onboarding improvement <b>+10% activation</b></li>
+									<li class="pill" data-i18n="strL3">InboxSDK sidebar redesign <b>150K+ monthly downloads</b></li>
+									<li class="pill quiet" data-i18n="strL4">LinkedIn integration</li>
+									<li class="pill quiet" data-i18n="strL5">Data import overhaul</li>
+									<li class="pill quiet" data-i18n="strL6">A/B experiments</li>
+									<li class="pill quiet" data-i18n="strL7">On-call &amp; incident response</li>
+								</ul>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="xp">
+							<div class="xp-meta">
+								<p class="company">Special Situations Group</p>
+								<p class="role">Senior Software Engineer</p>
+								<p class="period"><time datetime="2017-10">Oct 2017</time>
+								– <time datetime="2022-01">Jan 2022</time></p>
+								<p class="place">Toronto, Canada</p>
+							</div>
+							<div class="xp-body">
+								<p data-i18n="ssgP">Product engineering and software consultancy across Canada and the US — embedded with client teams at various stages of growth.</p>
+								<div class="xp-clients">
+									<div class="client">
+										<h4 data-i18n="mapH">Maple — telemedicine</h4>
+										<p data-i18n="mapP">Architected real-time video consultations with Twilio WebRTC across web and mobile, powering 24/7 live doctor visits.</p>
+									</div>
+									<div class="client">
+										<h4 data-i18n="indH">Indigo — retail</h4>
+										<p data-i18n="indP">Led development of high-performance kiosk software deployed across Indigo's retail locations.</p>
+									</div>
+									<div class="client">
+										<h4 data-i18n="coinH">Coinsquare — trading</h4>
+										<p data-i18n="coinP">Rebuilt critical trading dashboard components and migrated key modules to TypeScript, cutting runtime errors.</p>
+									</div>
+								</div>
+							</div>
+						</article>
+					</li>
+					<li>
+						<article class="xp">
+							<div class="xp-meta">
+								<p class="company">Tika AI (orzo.io)</p>
+								<p class="role">Full-Stack Engineer</p>
+								<p class="period"><time datetime="2015-10">Oct 2015</time>
+								– <time datetime="2017-04">Apr 2017</time></p>
+								<p class="place" data-i18n="tikaPlace">San Francisco startup · Remote</p>
+							</div>
+							<div class="xp-body">
+								<p data-i18n="tikaP">Architecture, development, and key technical decisions at an AI talent-mobility startup. Built the initial MVP, led the Angular-to-React migration, and established CI/CD pipelines.</p>
+								<ul class="pills">
+									<li class="pill quiet" data-i18n="tikaL1">MVP architecture</li>
+									<li class="pill quiet" data-i18n="tikaL2">Angular → React migration</li>
+									<li class="pill quiet" data-i18n="tikaL3">CI/CD from scratch</li>
+								</ul>
+							</div>
+						</article>
+					</li>
+				</ul>
+				<details class="xp-earlier">
+					<summary data-i18n="earlS">Earlier roles (2012 – 2015)</summary>
+					<ul>
+						<li data-i18n="earl1"><strong>Waverley Software</strong>
+						— Full-Stack Engineer (2013–2015). Built an enterprise communication platform on Cordova/AngularJS + Node.js with real-time WebSocket sync for a San Francisco startup.</li>
+						<li data-i18n="earl2"><strong>TeamDev</strong>
+						— Full-Stack Engineer (2013). Built Cisco network security SPA dashboards for an international software company serving Fortune 500 clients.</li>
+						<li data-i18n="earl3"><strong>Code-on</strong>
+						— Python Web Developer (2012–2013). Owned backend and frontend stacks at a full-cycle web agency: Django, jQuery, tailor-made business solutions.</li>
+					</ul>
+				</details>
+			</section>
+
+			<div class="wrap reveal">
+				<section class="projects-panel" id="projects" aria-labelledby="projects-title">
+					<div class="section-head">
+						<div>
+							<p class="kicker" data-i18n="pk">Selected work</p>
+							<h2 id="projects-title" data-i18n="ph">Projects</h2>
+						</div>
+						<p data-i18n="pp">Recent work &amp; side projects.</p>
+					</div>
+					<div class="project-grid">
+						<article class="project">
+							<div class="project-top">
+								<h3>Cogninote</h3>
+								<p class="year">2026</p>
+							</div>
+							<p data-i18n="prj1">Self-hosted AI knowledge management system on modern RAG architecture (LightRAG — hybrid graph + vector retrieval). BYOK across Claude, Gemini, OpenAI, and local models.</p>
+							<ul class="tags">
+								<li>Bun</li><li>Hono</li><li>React</li><li>TipTap</li><li>TanStack</li><li>Postgres</li><li>Drizzle</li><li>Docker</li>
+							</ul>
+						</article>
+						<article class="project">
+							<div class="project-top">
+								<h3 data-i18n="prj2h">Experimental browser AI API</h3>
+								<p class="year">2025</p>
+							</div>
+							<p data-i18n="prj2">TypeScript polyfill for the new LanguageDetector Web API — on-device language detection across 104 languages via Google's CLD3 neural network compiled to WebAssembly. Works in any modern browser.</p>
+							<ul class="tags">
+								<li>TypeScript</li><li>WebAssembly</li><li>Web APIs</li><li>CLD3</li>
+							</ul>
+						</article>
+						<article class="project">
+							<div class="project-top">
+								<h3>InboxSDK</h3>
+								<p class="year">2022–2025</p>
+							</div>
+							<p data-i18n="prj3">Contributor to the open-source Gmail extension SDK used by extensions reaching millions of users. Led the sidebar redesign by reverse-engineering Gmail's production client, enabling native third-party UI integration.</p>
+							<ul class="tags">
+								<li>Open source</li><li>SDK design</li><li>Browser extensions</li><li>Reverse engineering</li>
+							</ul>
+							<a class="project-link" href="https://github.com/InboxSDK/InboxSDK" rel="noopener"><span data-i18n="prjL3">View repository</span>
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+						</article>
+					</div>
+					<p class="project-more">
+						<a class="project-link" href="https://github.com/UnforbiddenYet" rel="noopener"><span data-i18n="more">More on GitHub</span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+					</p>
+				</section>
+			</div>
+
+			<section class="section wrap reveal" id="skills" aria-labelledby="skills-title">
+				<div class="section-head">
+					<div>
+						<p class="kicker" data-i18n="sk">Toolbox</p>
+						<h2 id="skills-title" data-i18n="sh">Skills &amp; stack</h2>
+					</div>
+					<p data-i18n="sp">What I actually use day to day.</p>
+				</div>
+				<div class="skills-grid">
+					<section class="skill-group" aria-label="Core skills">
+						<h3 data-i18n="g1">Core</h3>
+						<ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Python</li><li>HTML5</li><li>CSS3</li></ul>
+					</section>
+					<section class="skill-group" aria-label="State and data skills">
+						<h3 data-i18n="g2">State &amp; data</h3>
+						<ul><li>TanStack Query</li><li>Zustand</li><li>Redux</li><li>RxJS</li><li>GraphQL</li><li>WebSockets</li><li>WebRTC</li><li>tRPC</li></ul>
+					</section>
+					<section class="skill-group" aria-label="Quality and testing skills">
+						<h3 data-i18n="g3">Quality</h3>
+						<ul><li>Storybook</li><li>Chromatic</li><li>Playwright</li><li>Vitest</li><li>Jest</li><li>Testing Library</li><li>Cypress</li><li>Sentry</li></ul>
+					</section>
+					<section class="skill-group" aria-label="Platform and infrastructure skills">
+						<h3 data-i18n="g4">Platform &amp; infra</h3>
+						<ul><li>Browser extensions</li><li>Service Workers</li><li>WebAssembly</li><li>Docker</li><li>Kubernetes</li><li>GCP</li><li>AWS</li><li>GitHub Actions</li></ul>
+					</section>
+					<section class="skill-group" aria-label="AI and LLM skills">
+						<h3 data-i18n="g5">AI &amp; LLM</h3>
+						<ul><li>Claude Code</li><li>Anthropic API</li><li>OpenAI API</li><li>LightRAG</li><li>MCP</li><li>Agentic coding</li></ul>
+					</section>
+					<section class="skill-group" aria-label="Styling and design skills">
+						<h3 data-i18n="g6">Styling &amp; design</h3>
+						<ul><li>Tailwind CSS</li><li>shadcn/ui</li><li>Radix UI</li><li>CSS Modules</li><li>Design systems</li><li>Figma</li></ul>
+					</section>
+				</div>
+			</section>
+
+			<div class="wrap reveal">
+				<section class="contact-panel" id="contact" aria-labelledby="contact-title">
+					<p class="kicker" data-i18n="ck">Let's talk</p>
+					<h2 id="contact-title" data-i18n="ch">Building something <em>real-time, collaborative,</em>
+						or platform-grade?</h2>
+					<p data-i18n="cp">I'm looking for senior roles at product-led startups and scale-ups. Paris-based, remote-friendly across the EU and North America. Also open to select consulting engagements.</p>
+					<div class="contact-actions">
+						<a class="btn btn-olive" href="mailto:dmytro.builds@icloud.com" data-i18n="cmail">Send me an email</a>
+						<a class="btn btn-light" href="https://linkedin.com/in/dmytro-lubenets" rel="noopener">LinkedIn</a>
+						<a class="btn btn-light" href="https://github.com/UnforbiddenYet" rel="noopener">GitHub</a>
+					</div>
+					<p class="contact-note" data-i18n="cn1">Usually reply within a day · <a href="mailto:dmytro.builds@icloud.com?subject=Consulting%20enquiry">Consulting enquiry?</a></p>
+					<p class="contact-note" data-i18n="cn2">I also write about frontend and AI tooling on <a href="https://unforbiddenyet.substack.com/" rel="noopener">my Substack</a>
+						— come say hi.</p>
+				</section>
+			</div>
+		</main>
+
+		<footer class="site-footer">
+			<div class="wrap">
+				<p data-i18n="foot">© <span id="year">2026</span>
+					Dmytro Lubenets · Paris, France</p>
+				<ul>
+					<li><a href="mailto:dmytro.builds@icloud.com">Email</a></li>
+					<li><a href="https://unforbiddenyet.substack.com/" rel="noopener">Substack</a></li>
+					<li><a href="https://linkedin.com/in/dmytro-lubenets" rel="noopener">LinkedIn</a></li>
+					<li><a href="https://github.com/UnforbiddenYet" rel="noopener">GitHub</a></li>
+				</ul>
+			</div>
+		</footer>
+
+		<script>
+			document.getElementById('year').textContent = new Date().getFullYear();
+			const header = document.getElementById('siteHeader');
+			addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), {passive:true});
+			const io = new IntersectionObserver(entries => {
+				for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+			}, {threshold: 0.08});
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      const UK = {
+        nav1:"Фокус", nav2:"Досвід", nav3:"Проєкти", nav4:"Навички", cta:"Зв'язатися",
+        chip1:"Відкритий до senior frontend ролей",
+        chip2:"Відкритий до фрилансу та консалтингу",
+        h1:"Софт, який не треба <em>перевіряти двічі</em>.",
+        sub:"Я Дмитро Лубенець — senior frontend інженер із 14 роками досвіду створення й масштабування продакшн веб-застосунків у стартапах. Три роки в Streak (YC S11) — розробляв CRM-фічі, якими користуються десятки тисяч команд. Базуюсь у Парижі, працюю віддалено з командами в ЄС та Північній Америці.",
+        hire:"Найняти мене", work:"Подивитися роботи",
+        s1t:"Років досвіду", s1:"<strong>14 років</strong><span>створюю для вебу</span>",
+        s2t:"Швидкість оновлень продукту", s2:"<strong>2–5×</strong><span>швидші оновлення продукту завдяки дизайн-системі</span>",
+        s3t:"Зростання активації", s3:"<strong>+10%</strong><span>активація користувачів після покращення онбордингу</span>",
+        fk:"Що я роблю найкраще", fh:"Фронтенд платформного рівня", fp:"Три речі, заради яких мене кличуть у команду.",
+        c1h:"Дизайн-системи та DX",
+        c1p:"Бібліотеки компонентів, пайплайни Storybook/Chromatic та інструменти, які множать продуктивність команди. У Streak це дало 2–5× прискорення продуктової розробки.",
+        c2h:"Real-time та колаборативні UI",
+        c2p:"Відеоконсультації в Maple, живі трейдинг-дашборди в Coinsquare, живі таблиці, редактор автоматизацій та інтеграцій у Streak.",
+        c3h:"Браузерні розширення та платформа",
+        c3p:"Глибока платформна робота: InboxSDK, service workers, content scripts, WebAssembly, перформанс. Реверс-інженерив продакшн-клієнт Gmail, щоб уможливити нативний сторонній UI.",
+        xk:"Послужний список", xh:"Досвід", xp:"14 років у стартапах, скейлапах і консалтингу в Північній Америці та Європі.",
+        strPlace:"Торонто, Канада · Віддалено",
+        strP:"Відповідав за фронтенд-архітектуру нових продуктів і ядра CRM у Gmail-нативній CRM, побудованій як браузерне розширення — повне володіння фічами та широка автономія. Відзначений у перформанс-рев'ю за продуктові запуски, що драйвили ріст компанії.",
+        strL1:"Дизайн-система та візуальне тестування <b>2–5× швидше</b>",
+        strL2:"Покращення онбордингу <b>+10% активації</b>",
+        strL3:"Редизайн сайдбару InboxSDK <b>150K+ завантажень/міс</b>",
+        strL4:"Інтеграція з LinkedIn", strL5:"Переробка імпорту даних", strL6:"A/B експерименти", strL7:"On-call та реагування на інциденти",
+        ssgP:"Продуктова розробка та софтверний консалтинг у Канаді й США — працював усередині клієнтських команд на різних стадіях росту.",
+        mapH:"Maple — телемедицина",
+        mapP:"Спроєктував real-time відеоконсультації на Twilio WebRTC для вебу та мобайлу — основа цілодобових онлайн-візитів до лікаря.",
+        indH:"Indigo — рітейл",
+        indP:"Очолив розробку швидкого кіоск-софту, розгорнутого в роздрібних магазинах Indigo.",
+        coinH:"Coinsquare — трейдинг",
+        coinP:"Перебудував критичні компоненти трейдинг-дашборда й мігрував ключові модулі на TypeScript, скоротивши помилки в рантаймі.",
+        tikaPlace:"Стартап із Сан-Франциско · Віддалено",
+        tikaP:"Архітектура, розробка та ключові технічні рішення в AI-стартапі. Збудував перший MVP, провів міграцію з Angular на React, налаштував CI/CD.",
+        tikaL1:"Архітектура MVP", tikaL2:"Міграція Angular → React", tikaL3:"CI/CD з нуля",
+        earlS:"Раніші ролі (2012 – 2015)",
+        earl1:"<strong>Waverley Software</strong> — Full-Stack Engineer (2013–2015). Збудував корпоративну комунікаційну платформу на Cordova/AngularJS + Node.js із real-time синхронізацією через WebSocket для стартапу з Сан-Франциско.",
+        earl2:"<strong>TeamDev</strong> — Full-Stack Engineer (2013). Розробив SPA-дашборди мережевої безпеки Cisco для міжнародної компанії з клієнтами з Fortune 500.",
+        earl3:"<strong>Code-on</strong> — Python Web Developer (2012–2013). Відповідав за бекенд і фронтенд у веб-агенції повного циклу: Django, jQuery, рішення під клієнта.",
+        pk:"Вибрані роботи", ph:"Проєкти", pp:"Свіжі роботи та сайд-проєкти.",
+        prj1:"Self-hosted система управління знаннями з AI на сучасній RAG-архітектурі (LightRAG — гібрид графового та векторного пошуку). BYOK: Claude, Gemini, OpenAI та локальні моделі.",
+        prj2h:"Експериментальний браузерний AI API",
+        prj2:"TypeScript-поліфіл нового LanguageDetector Web API — визначення мови на пристрої для 104 мов через нейромережу Google CLD3, скомпільовану у WebAssembly. Працює в будь-якому сучасному браузері.",
+        prj3:"Контриб'ютор open-source SDK для Gmail-розширень, якими користуються мільйони людей. Очолив редизайн сайдбару, реверс-інженеривши продакшн-клієнт Gmail — нативна інтеграція стороннього UI.",
+        more:"Більше на GitHub", prjL3:"Переглянути репозиторій",
+        sk:"Інструменти", sh:"Навички та стек", sp:"Те, чим реально користуюся щодня.",
+        g1:"Основне", g2:"Стан і дані", g3:"Якість", g4:"Платформа та інфра", g5:"AI та LLM", g6:"Стилі та дизайн",
+        ck:"Поговорімо",
+        ch:"Будуєте щось <em>real-time, колаборативне</em> чи платформного рівня?",
+        cp:"Шукаю senior ролі в продуктових стартапах і скейлапах. Базуюсь у Парижі, відкритий до віддаленої роботи в ЄС та Північній Америці. Також беру окремі консалтингові проєкти.",
+        cmail:"Написати листа",
+        cn1:'Зазвичай відповідаю протягом дня · <a href="mailto:dmytro.builds@icloud.com?subject=Consulting%20enquiry">Запит на консалтинг?</a>',
+        cn2:'Ще я пишу про фронтенд та AI-інструменти у <a href="https://unforbiddenyet.substack.com/" rel="noopener">своєму Substack</a> — заходьте привітатися.',
+        foot:'© <span id="year">2026</span> Дмитро Лубенець · Париж, Франція'
+      };
+
+      const i18nEls = [...document.querySelectorAll('[data-i18n]')];
+      const EN = new Map(i18nEls.map(el => [el, el.innerHTML]));
+
+      function setLang(lang){
+        document.documentElement.lang = lang === 'uk' ? 'uk' : 'en';
+        for (const el of i18nEls){
+          const k = el.dataset.i18n;
+          el.innerHTML = (lang === 'uk' && UK[k]) ? UK[k] : EN.get(el);
+        }
+        document.querySelectorAll('.lang-switch button').forEach(b => {
+          const on = b.dataset.lang === lang;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        const y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+        try { localStorage.setItem('lang', lang); } catch(e) {}
+      }
+
+      document.querySelectorAll('.lang-switch button').forEach(b =>
+        b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+      let saved = 'en';
+      try { saved = localStorage.getItem('lang') || 'en'; } catch(e) {}
+      setLang(saved === 'uk' ? 'uk' : 'en');
+		</script>
+	</body>
+</html>
